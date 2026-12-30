@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>تنصيب {{NAME}}</title>
+<link rel="icon" href="{{ICON}}"><link rel="stylesheet" href="../../style.css">
+</head>
+<body data-page="{{PAGE}}" data-manifest="{{MANIFEST}}">
+<main class="install">
+  <img src="{{ICON}}" alt="" width="96" height="96">
+  <h1>{{NAME}}</h1>
+  <p class="center">الإصدار {{VERSION}} · {{SIZE}} MB · iOS {{MIN_IOS}} أو أحدث</p>
+  <a class="btn main" id="install" href="itms-services://?action=download-manifest&amp;url={{MANIFEST}}">تنصيب على الآيفون</a>
+  <div id="other" hidden><p>افتح هذه الصفحة من الآيفون في Safari، أو صوّر الرمز بالكاميرا:</p><div class="qr" id="qr"></div></div>
+  <div class="card">
+    <p>بعد الضغط على «تنصيب» ارجع إلى الشاشة الرئيسية لمتابعة التنزيل.</p>
+    <p>إذا ظهرت رسالة «تعذّر التثبيت» فجهازك غير مسجّل لدى صاحب التطبيق.</p>
+    <p>التوقيع صالح حتى {{EXPIRES}}.</p>
+  </div>
+</main>
+<script src="../../lib.js"></script><script src="../../install.js"></script>
+</body>
+</html>
