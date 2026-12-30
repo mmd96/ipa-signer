@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="STEC Survey">
+<meta name="theme-color" content="#0d3b66">
+<meta name="description" content="برنامج مساحة مجاني: نقاط، UTM، مسافات، مساحات، توقيع، وتصدير DXF و KML و CSV">
+<title>STEC Survey</title>
+<link rel="manifest" href="app.webmanifest"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="survey.css">
+</head>
+<body>
+<header><div><b id="title">STEC Survey</b><small id="sub"></small></div><button id="gpsBtn" type="button">تشغيل GPS</button></header>
+<div id="gps" hidden><span id="gpsPos"></span><b id="gpsAcc"></b></div>
+<main>
+<section id="project">
+  <div class="card tip" id="installTip" hidden><b>أضف التطبيق إلى شاشتك</b><p>من Safari اضغط زر المشاركة، ثم «إضافة إلى الشاشة الرئيسية». بعدها يعمل بدون إنترنت وتبقى بياناتك محفوظة.</p><button type="button" id="tipOk">فهمت</button></div>
+  <div class="card">
+    <label>المشروع الحالي<select id="projects"></select></label>
+    <div class="row"><button type="button" id="newP">جديد</button><button type="button" id="renameP">تعديل</button><button type="button" id="delP" class="red">حذف</button></div>
+  </div>
+  <form class="card" id="addForm">
+    <h2>إضافة نقطة</h2>
+    <div class="grid"><label>الاسم<input id="pName" maxlength="40"></label><label>الرمز<input id="pCode" maxlength="40"></label>
+    <label>E الشرقيات<input id="pE" inputmode="decimal" dir="ltr"></label><label>N الشماليات<input id="pN" inputmode="decimal" dir="ltr"></label>
+    <label>H الارتفاع<input id="pH" inputmode="decimal" dir="ltr" placeholder="0"></label></div>
+    <button class="main">إضافة</button>
+  </form>
+  <div class="card"><h2>النقاط <span id="count"></span></h2><input id="search" type="search" placeholder="بحث بالاسم أو الرمز"><div id="points"></div></div>
+  <div class="card"><h2>تصدير واستيراد</h2>
+    <div class="row"><button type="button" data-x="csv">CSV</button><button type="button" data-x="dxf">DXF</button><button type="button" data-x="kml">KML</button></div>
+    <label class="file">استيراد نقاط (CSV أو TXT)<input type="file" id="imp" accept=".csv,.txt,text/csv,text/plain"></label>
+    <div class="row"><button type="button" id="backup">نسخة احتياطية</button><label class="btn">استرجاع نسخة<input type="file" id="restore" class="vh" accept=".json,application/json"></label></div>
+  </div>
+</section>
+
+<section id="measure" hidden>
+  <div class="card warn">دقة GPS الهاتف من 3 إلى 10 أمتار تقريباً. لا تعتمد عليها في الحدود أو التثبيت الدقيق.</div>
+  <form class="card" id="gpsForm">
+    <h2>قياس نقطة بـ GPS</h2>
+    <div class="grid"><label>الاسم<input id="gName" maxlength="40"></label><label>الرمز<input id="gCode" maxlength="40"></label></div>
+    <label>مدة القياس<select id="gSec"><option value="5">5 ثوانٍ</option><option value="15" selected>15 ثانية</option><option value="30">30 ثانية</option><option value="60">دقيقة</option></select></label>
+    <button class="main" id="gGo">قياس وحفظ</button><p id="gState" role="status"></p>
+  </form>
+  <div class="card"><h2>توقيع نقطة</h2>
+    <label>النقطة الهدف<select id="target" class="pts"></select></label>
+    <div id="stake"><canvas id="arrow" width="360" height="360" role="img" aria-label="سهم اتجاه الهدف"></canvas><b id="stDist">—</b><p id="stDir">شغّل GPS واختر الهدف.</p></div>
+    <button type="button" id="compass">تشغيل البوصلة</button>
+  </div>
+</section>
+
+<section id="map" hidden><canvas id="plot" role="img" aria-label="مخطط النقاط"></canvas>
+  <div class="tools"><button type="button" id="zIn" aria-label="تكبير">+</button><button type="button" id="zOut" aria-label="تصغير">−</button><button type="button" id="fit">الكل</button></div></section>
+
+<section id="tools" hidden>
+  <div class="card"><h2>المسافة والاتجاه</h2><div class="grid"><label>من<select id="iA" class="pts"></select></label><label>إلى<select id="iB" class="pts"></select></label></div><dl id="iOut"></dl></div>
+  <div class="card"><h2>المساحة</h2><p>اضغط النقاط بالترتيب حول القطعة.</p><div id="aPts" class="chips"></div><button type="button" id="aClear">مسح الاختيار</button><dl id="aOut"></dl></div>
+  <form class="card" id="cGeo"><h2>من خط عرض وطول إلى UTM</h2><div class="grid"><label>خط العرض<input id="cLat" dir="ltr" placeholder="32.6160"></label><label>خط الطول<input id="cLon" dir="ltr" placeholder="44.0249"></label></div><p>يقبل الدرجات العشرية أو ‎32 36 57.6</p><button>تحويل</button><dl id="cGeoOut"></dl></form>
+  <form class="card" id="cUtm"><h2>من UTM إلى خط عرض وطول</h2><div class="grid"><label>E<input id="cE" inputmode="decimal" dir="ltr"></label><label>N<input id="cN" inputmode="decimal" dir="ltr"></label><label>النطاق<select id="cZ"><option>37</option><option selected>38</option><option>39</option></select></label></div><button>تحويل</button><dl id="cUtmOut"></dl></form>
+  <p class="foot">المهندس محمد السعدي<br><a href="tel:+9647809000620"><bdi dir="ltr">0780 900 0620</bdi></a></p>
+</section>
+</main>
+<nav><button data-t="project">المشروع</button><button data-t="measure">القياس</button><button data-t="map">المخطط</button><button data-t="tools">الأدوات</button></nav>
+<dialog id="dlg"><form method="dialog"><h2 id="dTitle"></h2><div id="dBody"></div><p id="dErr" class="err"></p><div class="row"><button value="ok" class="main">حفظ</button><button value="no" formnovalidate>إلغاء</button></div></form></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="geo.js"></script><script src="survey.js"></script>
+</body></html>

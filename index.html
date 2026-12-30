@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; connect-src 'self' https://api.github.com; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-title" content="موقّع IPA">
+<title>موقّع IPA</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><img src="icon.png" alt="" width="40" height="40"><div><h1>موقّع IPA</h1><p>توقيع وتنصيب برابط مباشر</p></div></header>
+<nav>
+  <button data-tab="sign">توقيع</button>
+  <button data-tab="apps">تطبيقاتي</button>
+  <button data-tab="setup">الإعداد</button>
+</nav>
+<main>
+  <section id="sign" hidden>
+    <p class="note" id="needSetup" hidden>أكمل تبويب «الإعداد» أولاً: مفتاح GitHub ثم الشهادة.</p>
+    <form id="signForm">
+      <label class="drop" for="ipa"><b id="ipaName">اختر ملف IPA</b><span id="ipaInfo">من ملفات الهاتف أو الكمبيوتر</span></label>
+      <input type="file" id="ipa" class="vh">
+      <label>أو رابط تنزيل مباشر للـ IPA<input id="url" type="url" dir="ltr" inputmode="url" autocapitalize="off" placeholder="https://"></label>
+      <details><summary>خيارات إضافية</summary>
+        <label>اسم جديد للتطبيق<input id="name" maxlength="60" placeholder="يبقى الاسم الأصلي"></label>
+        <label>معرّف جديد (Bundle ID)<input id="bundle" dir="ltr" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="com.example.app"></label>
+      </details>
+      <button class="main" id="go">توقيع وإنشاء رابط</button>
+    </form>
+    <div id="progress" class="card" hidden role="status" aria-live="polite"><b id="stage"></b><progress id="bar" max="100"></progress><p id="hint"></p></div>
+    <div id="error" class="card bad" hidden role="alert"></div>
+    <div id="result" class="card" hidden></div>
+  </section>
+
+  <section id="apps" hidden><div id="list"></div></section>
+
+  <section id="setup" hidden>
+    <form id="tokenForm" class="card">
+      <h2>١. مفتاح GitHub</h2>
+      <p>أنشئ مفتاحاً من نوع Fine-grained لهذا المستودع فقط، وأعطه صلاحية <bdi>Read and write</bdi> على: <bdi>Contents</bdi> و <bdi>Actions</bdi> و <bdi>Secrets</bdi>.</p>
+      <p><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">فتح صفحة إنشاء المفتاح</a></p>
+      <label>المستودع<input id="repo" dir="ltr" autocapitalize="off" placeholder="owner/repo" required></label>
+      <label>المفتاح<input id="token" type="password" dir="ltr" autocomplete="off" placeholder="github_pat_…" required></label>
+      <button class="main">حفظ وفحص</button>
+      <p id="tokenState" class="state" role="status"></p>
+      <button type="button" class="link" id="forget">حذف المفتاح من هذا الجهاز</button>
+    </form>
+    <form id="certForm" class="card">
+      <h2>٢. شهادة Apple</h2>
+      <p>من حساب Apple Developer الخاص بك. تُشفَّر داخل هاتفك ثم تُحفظ في أسرار GitHub، ولا يمكن لأحد قراءتها بعد ذلك.</p>
+      <label>ملف الشهادة <bdi>.p12</bdi><input id="p12" type="file" required></label>
+      <label>كلمة سر الشهادة<input id="p12pass" type="password" dir="ltr" autocomplete="off"></label>
+      <label>ملف <bdi>.mobileprovision</bdi> من نوع <bdi>Ad Hoc</bdi><input id="prov" type="file" required></label>
+      <button class="main">حفظ الشهادة</button>
+      <p id="certState" class="state" role="status"></p>
+    </form>
+    <div class="card">
+      <h2>إضافة iPhone جديد</h2>
+      <p>التنصيب يعمل على الأجهزة المسجّلة في ملف <bdi>mobileprovision</bdi> فقط. لإضافة جهاز:</p>
+      <ol>
+        <li>خذ رقم <bdi>UDID</bdi> بربط الجهاز بالكمبيوتر عبر iTunes أو Finder.</li>
+        <li>سجّله في <bdi>Apple Developer ← Devices</bdi>.</li>
+        <li>عدّل ملف Ad Hoc وأضف الجهاز إليه، ثم نزّله واحفظه هنا.</li>
+        <li>وقّع التطبيق من جديد.</li>
+      </ol>
+    </div>
+  </section>
+</main>
+<footer>المهندس محمد السعدي</footer>
+<script src="lib.js"></script><script src="app.js"></script>
+</body>
+</html>
