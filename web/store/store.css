@@ -1,0 +1,4 @@
+.hero{background:#0b6b50;color:#fff;margin:calc(-1 * env(safe-area-inset-top)) -16px 20px;padding:calc(34px + env(safe-area-inset-top)) 20px 28px;text-align:center}
+.hero h1{font-size:1.7rem}.hero p{margin:6px 0 0;opacity:.92}
+.app .btn{margin-inline-start:auto;flex:none}.app>div{min-width:0}.app{margin:0}
+main ol{padding-inline-start:22px}#list{margin-bottom:16px}

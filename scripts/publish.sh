@@ -3,6 +3,7 @@
 set -euo pipefail
 site="$1"
 cp web/index.html web/app.js web/lib.js web/install.js web/style.css web/manifest.webmanifest web/icon.png "$site/"
+rm -rf "$site/store" && cp -r web/store "$site/store"
 touch "$site/.nojekyll"
 python3 - "$site" <<'PY'
 import json, pathlib, sys
